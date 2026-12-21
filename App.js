@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Button, Text, View } from 'react-native'
+import { Alert, Button, Text, View } from 'react-native'
 import jwtDecode from "jwt-decode";
 import {
   useAuthRequest,
@@ -41,7 +41,7 @@ export default function App() {
       if (response.error) {
         Alert.alert(
           'Authentication error',
-          response.params.error_description || 'something went wrong'
+          response.params?.error_description || 'something went wrong'
         )
         return
       }
